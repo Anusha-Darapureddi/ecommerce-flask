@@ -253,7 +253,7 @@ def delete_item(pid):
         image_path=os.path.join(
             app.config['UPLOAD_FOLDER'],image[0]
         )
-        if os.path.exists(image.path):
+        if os.path.exists(image_path):
             os.remove(image_path)
     cursor.execute('delete from products where id=%s',(pid,))
     connection.commit()
