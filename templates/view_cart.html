@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Shopping Cart</title>
+</head>
+
+<body>
+
+<h2>My Cart</h2>
+
+{% if cart %}
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>Image</th>
+<th>Name</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Action</th>
+
+</tr>
+
+{% for pid, item in cart.items() %}
+
+<tr>
+
+<td>
+    <img
+    src="{{ url_for('static', filename='images/' + item.image) }}"
+    width="100">
+</td>
+
+<td>{{ item.name }}</td>
+
+<td>₹{{ item.price }}</td>
+
+<td>
+
+    <a href="{{ url_for('decrease_quantity', pid=pid) }}">-</a>
+
+    {{ item.quantity }}
+
+    <a href="{{ url_for('increase_quantity', pid=pid) }}">+</a>
+
+</td>
+
+<td>
+
+    <a href="{{ url_for('remove_item', pid=pid) }}">
+        Remove
+    </a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h2>Total : ₹{{ total }}</h2>
+
+{% else %}
+
+<h3>Cart is Empty</h3>
+
+{% endif %}
+
+<br>
+
+
+<a href="{{ url_for('user_dashboard') }}">
+    Continue Shopping
+</a>
+
+<br>
+<a href="{{url_for('checkout')}}">
+    <button>
+        Proceed to Checkout
+    </button>
+</a>
+</body>
+</html>

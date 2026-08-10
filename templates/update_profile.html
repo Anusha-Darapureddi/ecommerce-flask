@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Profile</title>
+</head>
+<body>
+
+<h2>Update Profile</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input
+type="text"
+name="name"
+value="{{ admin[1] }}"
+required>
+
+<br><br>
+
+<input
+type="email"
+name="email"
+value="{{ admin[2] }}"
+required>
+
+<br><br>
+
+<input
+type="file"
+name="image">
+
+<br><br>
+
+<button>
+Update Profile
+</button>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('admin_dashboard') }}">
+Back
+</a>
+
+</body>
+</html>

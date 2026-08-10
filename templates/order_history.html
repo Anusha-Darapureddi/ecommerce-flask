@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+</head>
+<body>
+
+<h2>Search Orders</h2>
+
+<form method="POST">
+
+<input type="email"
+name="email"
+placeholder="Enter your email"
+required>
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+<br>
+
+{% if orders %}
+
+<table border="1" cellpadding="10">
+
+<tr>
+<th>Order ID</th>
+<th>Total</th>
+<th>Date</th>
+<th>Invoice</th>
+</tr>
+
+{% for order in orders %}
+
+<tr>
+
+<td>{{ order[0] }}</td>
+<td>{{ order[5] }}</td>
+<td>{{ order[6] }}</td>
+
+<td>
+<a href="{{ url_for('invoice',order_id=order[0]) }}">
+View Invoice
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+</head>
+<body>
+
+<h2>Product Details</h2>
+
+<img
+src="{{ url_for('static', filename='images/' + product[4]) }}"
+width="250">
+
+<h3>{{ product[1] }}</h3>
+
+<p>
+
+<b>Description :</b>
+
+{{ product[2] }}
+
+</p>
+
+<p>
+
+<b>Price :</b>
+
+₹{{ product[3] }}
+
+</p>
+
+<br>
+
+<a href="{{ url_for('view_items') }}">
+    Back
+</a>
+
+</body>
+</html>

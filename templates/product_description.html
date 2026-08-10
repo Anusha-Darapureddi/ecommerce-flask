@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+</head>
+<body>
+
+<h2>{{ product[1] }}</h2>
+
+<img
+src="{{ url_for('static',filename='images/'+product[4]) }}"
+width="250">
+
+<p>
+
+<b>Description:</b>
+
+{{ product[2] }}
+
+</p>
+
+<p>
+
+<b>Category:</b>
+
+{{ product[5] }}
+
+</p>
+
+<h3>
+
+Price : ₹{{ product[3] }}
+
+</h3>
+
+<a href="{{ url_for('user_dashboard') }}">
+Back
+</a>
+
+</body>
+</html>

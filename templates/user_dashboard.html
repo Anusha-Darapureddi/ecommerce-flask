@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+</head>
+<body>
+
+<h2>Available Products</h2>
+
+<!-- View Cart -->
+<a href="{{ url_for('view_cart') }}">
+    🛒 View Cart
+</a>
+
+<br><br>
+
+<!-- Search Form -->
+<form method="GET" action="{{ url_for('user_search') }}">
+    <input
+        type="text"
+        name="keyword"
+        placeholder="Search Product">
+
+    <button type="submit">
+        Search
+    </button>
+</form>
+
+<br>
+
+<!-- Category Filter -->
+<form method="GET" action="{{ url_for('user_category') }}">
+
+    <select name="category">
+        <option value="">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Mobiles">Mobiles</option>
+        <option value="Laptops">Laptops</option>
+        <option value="Furniture">Furniture</option>
+    </select>
+
+    <button type="submit">
+        Filter
+    </button>
+
+</form>
+
+<br>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+    {% for message in messages %}
+        <p style="color:green;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+{% endwith %}
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>Image</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Action</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+    <td>
+        <img
+        src="{{ url_for('static', filename='images/' + product[4]) }}"
+        width="120">
+    </td>
+
+    <td>{{ product[1] }}</td>
+
+    <td>₹{{ product[3] }}</td>
+
+    <td>
+
+        <a href="{{ url_for('product_description', pid=product[0]) }}">
+            View Details
+        </a>
+
+        |
+
+        <a href="{{ url_for('add_to_cart', pid=product[0]) }}">
+            Add to Cart
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="{{ url_for('logout') }}">
+    Logout
+</a>
+
+</body>
+</html>
